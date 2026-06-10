@@ -5,7 +5,7 @@ import (
 	"time"
 
 	metrics "github.com/rcrowley/go-metrics"
-	"github.com/thkhxm/rpcx/server"
+	"github.com/thkhxm/rpcx/v2/server"
 )
 
 func TestConsulRegistry(t *testing.T) {
