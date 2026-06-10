@@ -1,13 +1,18 @@
-module github.com/rpcxio/rpcx-consul
+// fork 自 github.com/rpcxio/rpcx-consul，自 v3 起迁移为自有 module path，
+// 使下游（tgf 及业务方）可直接 require 本 fork，无需 go.mod replace。
+module github.com/thkhxm/rpcx-consul
 
 go 1.23.4
 
-replace github.com/smallnest/rpcx v1.8.36 => github.com/thkhxm/rpcx v1.0.6
+// path-based replace 指向同工作区的 rpcx fork，保证 GOWORK=off 时本模块可独立编译。
+// fork 仓库尚未发布带新 module path（github.com/thkhxm/rpcx）的 tag，
+// 发布后应把下方 require 升到该 tag 并删除本行。
+replace github.com/thkhxm/rpcx => ../rpcx
 
 require (
 	github.com/rcrowley/go-metrics v0.0.0-20201227073835-cf1acfcdf475
 	github.com/rpcxio/libkv v0.5.1
-	github.com/smallnest/rpcx v1.8.36
+	github.com/thkhxm/rpcx v1.0.7
 )
 
 require (
@@ -22,7 +27,9 @@ require (
 	github.com/edwingeng/doublejump v1.0.1 // indirect
 	github.com/facebookgo/clock v0.0.0-20150410010913-600d898af40a // indirect
 	github.com/fatih/color v1.18.0 // indirect
-	github.com/go-echarts/go-echarts/v2 v2.4.6 // indirect
+	// go-echarts 钉在 v2.3.3：statsview v1.0.1 与 v2.4.x 不兼容（同 rpcx fork 的说明），
+	// 主模块 require 是 MVS 下限，留 v2.4.6 会压过 rpcx 的 v2.3.3 导致测试编译失败。
+	github.com/go-echarts/go-echarts/v2 v2.3.3 // indirect
 	github.com/go-ole/go-ole v1.2.4 // indirect
 	github.com/go-ping/ping v1.2.0 // indirect
 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
