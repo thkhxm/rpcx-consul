@@ -2,9 +2,9 @@
 // 使下游（tgf 及业务方）可直接 require 本 fork，无需 go.mod replace。
 module github.com/thkhxm/rpcx-consul/v2
 
-go 1.24.0
+go 1.26.0
 
-toolchain go1.24.7
+toolchain go1.26.4
 
 // path replace 仅用于 GOWORK=off 单仓构建解析同工作区 rpcx fork；依赖方忽略本块，按 require 拉取远端 tag。
 replace github.com/thkhxm/rpcx/v2 => ../rpcx
