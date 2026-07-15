@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build, vet, and test
+    runs-on: ubuntu-latest
+    env:
+      GOPROXY: https://proxy.golang.org,direct
+      GOSUMDB: sum.golang.org
+      # CI validates the public module graph; local source coordination uses go.work.
+      GOWORK: off
+
+    steps:
+      - name: Check out rpcx-consul
+        uses: actions/checkout@v6
+        with:
+          path: rpcx-consul
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.26.4"
+          cache: true
+          cache-dependency-path: rpcx-consul/go.sum
+
+      - name: Download dependencies
+        working-directory: rpcx-consul
+        run: go mod download
+
+      - name: Verify public rpcx dependency
+        working-directory: rpcx-consul
+        shell: bash
+        run: |
+          replacement="$(go list -m -f '{{with .Replace}}{{.Path}}{{end}}' github.com/thkhxm/rpcx/v2)"
+          version="$(go list -m -f '{{.Version}}' github.com/thkhxm/rpcx/v2)"
+          test -z "$replacement"
+          test -n "$version"
+          go mod download "github.com/thkhxm/rpcx/v2@$version"
+
+      - name: Build
+        working-directory: rpcx-consul
+        run: go build ./...
+
+      - name: Vet
+        working-directory: rpcx-consul
+        run: go vet ./...
+
+      - name: Test with race detector
+        working-directory: rpcx-consul
+        run: go test -race -count=1 -timeout=10m ./...

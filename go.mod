@@ -1,4 +1,4 @@
-// fork 自 github.com/rpcxio/rpcx-consul，自 v3 起迁移为自有 module path，
+// fork 自 github.com/rpcxio/rpcx-consul，迁移为带 /v2 的自有 module path，
 // 使下游（tgf 及业务方）可直接 require 本 fork，无需 go.mod replace。
 module github.com/thkhxm/rpcx-consul/v2
 
@@ -6,13 +6,10 @@ go 1.26.0
 
 toolchain go1.26.4
 
-// path replace 仅用于 GOWORK=off 单仓构建解析同工作区 rpcx fork；依赖方忽略本块，按 require 拉取远端 tag。
-replace github.com/thkhxm/rpcx/v2 => ../rpcx
-
 require (
 	github.com/rcrowley/go-metrics v0.0.0-20201227073835-cf1acfcdf475
 	github.com/rpcxio/libkv v0.5.1
-	github.com/thkhxm/rpcx/v2 v2.0.1
+	github.com/thkhxm/rpcx/v2 v2.0.3
 )
 
 require (
@@ -69,7 +66,6 @@ require (
 	github.com/mitchellh/go-homedir v1.1.0 // indirect
 	github.com/mitchellh/mapstructure v1.4.1 // indirect
 	github.com/onsi/ginkgo/v2 v2.17.2 // indirect
-	github.com/panjf2000/ants/v2 v2.12.0 // indirect
 	github.com/philhofer/fwd v1.1.3-0.20240916144458-20a13a1f6b7c // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/quic-go/quic-go v0.48.2 // indirect
